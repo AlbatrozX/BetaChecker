@@ -15,15 +15,15 @@ fun signingValue(env: String, prop: String): String? =
     System.getenv(env)?.takeIf { it.isNotBlank() } ?: keystoreProps.getProperty(prop)
 
 android {
-    namespace = "io.github.albatrozx.betachecker"
+    namespace = "com.albatrozx.betachecker"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.github.albatrozx.betachecker"
+        applicationId = "com.albatrozx.betachecker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 20100
-        versionName = "2.1.0"
+        versionCode = 20200
+        versionName = "2.2.0"
     }
 
     signingConfigs {
