@@ -3,6 +3,15 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Signature stable : keystore privé hors dépôt (local) ou secrets Actions.
+// Même signature à chaque version = mise à jour par-dessus, sans désinstaller.
+val keystorePropsFile = rootProject.file("../betachecker-private/keystore.properties")
+val keystoreProps = java.util.Properties().apply {
+    if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
+}
+fun signingValue(env: String, prop: String): String? =
+    System.getenv(env)?.takeIf { it.isNotBlank() } ?: keystoreProps.getProperty(prop)
+
 android {
     namespace = "io.github.albatrozx.betachecker"
     compileSdk = 35
@@ -11,12 +20,25 @@ android {
         applicationId = "io.github.albatrozx.betachecker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 20000
-        versionName = "2.0.0"
+        versionCode = 20001
+        versionName = "2.0.1"
+    }
+
+    signingConfigs {
+        create("stable") {
+            val store = signingValue("BETACHECKER_KEYSTORE", "storeFile")
+            if (store != null) {
+                storeFile = file(store)
+                storePassword = signingValue("BETACHECKER_KEYSTORE_PASSWORD", "storePassword")
+                keyAlias = signingValue("BETACHECKER_KEY_ALIAS", "keyAlias") ?: "betachecker"
+                keyPassword = signingValue("BETACHECKER_KEY_PASSWORD", "keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("stable")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
