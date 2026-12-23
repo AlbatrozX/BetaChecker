@@ -2,7 +2,7 @@
 
 🇫🇷 FR — Français · [🌐 EN — English](README.en.md)
 
-Ouvre la page bêta Google Play d'une application, dans une WebView intégrée.
+Ouvre la page bêta Google Play d'une application, en Custom Tab du navigateur, sans aucune permission.
 
 ## À quoi ça sert ?
 
@@ -14,17 +14,15 @@ invisible. BetaChecker le construit pour vous et l'ouvre.
 
 L'application est **invisible totalement** : aucune icône au lanceur.
 Depuis le Play Store, ouvrez la fiche d'une application, touchez
-**Partager**, puis **« Vérifier la bêta »**. La page bêta s'ouvre dans une
-**WebView intégrée**. Elle fonctionne aussi depuis un texte sélectionné
+**Partager**, puis **« Vérifier la bêta »**. La page bêta s'ouvre en **Custom Tab** du
+navigateur, avec votre session Google habituelle. Elle fonctionne aussi depuis un texte sélectionné
 (**« Vérifier la bêta »** dans le menu de sélection).
 
 La page ne s'ouvre pas dans le Play Store : celui-ci intercepte parfois les
 liens de test et affiche une erreur ou « programme fermé » alors que la page
-web fonctionne. Un bouton **« Ouvrir dans le navigateur »** reste visible en
-haut en secours. La connexion Google étant bloquée dans les WebView
-(erreur `disallowed_useragent`), toute redirection vers
-`accounts.google.com` est automatiquement ouverte dans le navigateur, où la
-connexion fonctionne.
+web fonctionne. Le Custom Tab profite de la session Google du navigateur,
+donc la connexion fonctionne, et le retour ramène à l'application d'origine.
+Aucun arrière-plan : dès qu'on quitte, le processus s'arrête.
 
 ## Si la page dit « fermé » ou « complet »
 
@@ -40,15 +38,15 @@ l'application décide qui entre dans sa bêta.
 
 ## Confidentialité
 
-- **Une seule permission : `INTERNET`**, indispensable à la WebView intégrée.
-- Aucun compte, aucun suivi, aucune donnée envoyée.
-- Aucune donnée conservée, hors les cookies de session de la WebView (compte Google).
+- **Aucune permission**, pas même `INTERNET` : c'est le navigateur qui affiche la page.
+- Aucun compte, aucun suivi, aucune donnée envoyée ni conservée.
+- Aucun service, aucun arrière-plan.
 
 ## Technique
 
 - Kotlin, Android 8.0+ (API 26), cible API 35.
 - Partage `text/plain` + sélection de texte (`PROCESS_TEXT`).
-- Aucun lanceur : activité de partage invisible + WebView intégrée (cookies, JavaScript).
+- Aucun lanceur, aucun service : activité de partage invisible qui ouvre un Custom Tab puis se ferme.
 
 ## Crédits
 
