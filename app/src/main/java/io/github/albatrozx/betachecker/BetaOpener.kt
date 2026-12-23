@@ -11,7 +11,7 @@ import android.widget.Toast
 object BetaOpener {
 
     /**
-     * Ouvre la page bêta dans le navigateur.
+     * Ouvre la page bêta dans le navigateur (secours).
      *
      * Le Play Store intercepte parfois les liens /apps/testing/ et affiche
      * une erreur ou « programme fermé » alors que la page web fonctionne.
