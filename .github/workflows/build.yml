@@ -37,9 +37,9 @@ jobs:
         run: |
           bash gradlew assembleRelease --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/BetaChecker-2.0.1.apk
-          sha256sum dist/BetaChecker-2.0.1.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/BetaChecker-2.1.0.apk
+          sha256sum dist/BetaChecker-2.1.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: BetaChecker-apk
-          path: dist/BetaChecker-2.0.1.apk
+          path: dist/BetaChecker-2.1.0.apk
