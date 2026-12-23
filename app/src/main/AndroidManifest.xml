@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Seule permission : INTERNET, indispensable à la WebView intégrée
-         qui affiche la page bêta. Aucune autre permission, aucune donnée
-         collectée. Invisible totalement : aucune icône lanceur, on n'y
-         arrive que par Partager / sélection de texte. -->
-    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- AUCUNE permission. La page bêta s'ouvre en Custom Tab du
+         navigateur (session Google du navigateur, retour propre), donc
+         pas besoin d'INTERNET. Invisible totalement : aucune icône
+         lanceur, aucun service, aucun arrière-plan. Quand on quitte,
+         le processus s'arrête. -->
 
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
         </intent>
     </queries>
 
@@ -42,9 +45,5 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".WebViewActivity"
-            android:exported="false"
-            android:label="@string/app_name" />
     </application>
 </manifest>
