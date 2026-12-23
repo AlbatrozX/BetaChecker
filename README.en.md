@@ -2,9 +2,25 @@
 
 🌐 EN — English · [🇫🇷 FR — Français](README.md)
 
+<p align="center">
+  <a href="https://github.com/AlbatrozX/BetaChecker/releases/latest"><img src="https://img.shields.io/github/v/release/AlbatrozX/BetaChecker?style=for-the-badge&color=89b4fa&labelColor=1e1e2e" alt="Latest release" /></a>
+  <a href="https://github.com/AlbatrozX/BetaChecker/releases"><img src="https://img.shields.io/github/downloads/AlbatrozX/BetaChecker/total?style=for-the-badge&color=a6da95&labelColor=1e1e2e" alt="Downloads" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f9e2af?style=for-the-badge&labelColor=1e1e2e" alt="MIT license" /></a>
+</p>
+
+![BetaChecker](preview-en.png)
+
+## Download the APK
+
+[![Build](https://github.com/AlbatrozX/BetaChecker/actions/workflows/build.yml/badge.svg)](https://github.com/AlbatrozX/BetaChecker/actions/workflows/build.yml) [![Latest release](https://img.shields.io/github/v/release/AlbatrozX/BetaChecker?label=Release&color=89b4fa&labelColor=1e1e2e)](https://github.com/AlbatrozX/BetaChecker/releases/latest)
+
+**[⬇ Download BetaChecker (APK)](https://github.com/AlbatrozX/BetaChecker/releases/latest)** · [Showcase page](https://albatrozx.github.io/BetaChecker/?lang=en) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+🌐 EN — English · [🇫🇷 FR — Français](README.md)
+
 Opens an app's Google Play beta page, in a browser Custom Tab, with no permissions at all.
 
-Showcase page: https://albatrozx.github.io/BetaChecker/?lang=en
+🌐 EN — Project page: https://albatrozx.github.io/BetaChecker/?lang=en
 
 ## What is it for?
 
@@ -62,3 +78,5 @@ Prepared with AI assistance and tested by me.
 ## Licence
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Lucas Soboul (AlbatrozX).
+
+MIT licence in the name of Lucas Soboul (AlbatrozX): rewritten from scratch, no code from the original app reused, so no original licence applies; credit to Said Tahsin Dane for the original idea.
