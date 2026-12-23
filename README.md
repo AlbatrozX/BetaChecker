@@ -2,7 +2,7 @@
 
 🇫🇷 FR — Français · [🌐 EN — English](README.en.md)
 
-Ouvre la page bêta Google Play d'une application, directement dans le navigateur.
+Ouvre la page bêta Google Play d'une application, dans une WebView intégrée.
 
 ## À quoi ça sert ?
 
@@ -12,15 +12,19 @@ invisible. BetaChecker le construit pour vous et l'ouvre.
 
 ## Utilisation
 
-Le comportement principal est **invisible**. Exceptionnellement, cette version de test a aussi une icône et un mini-écran qui confirme l'installation et la version, avec un bouton d'essai.
+L'application est **invisible totalement** : aucune icône au lanceur.
 Depuis le Play Store, ouvrez la fiche d'une application, touchez
-**Partager**, puis **« Vérifier la bêta »**. La page bêta s'ouvre dans le
-navigateur. Elle fonctionne aussi depuis un texte sélectionné
+**Partager**, puis **« Vérifier la bêta »**. La page bêta s'ouvre dans une
+**WebView intégrée**. Elle fonctionne aussi depuis un texte sélectionné
 (**« Vérifier la bêta »** dans le menu de sélection).
 
-La page s'ouvre volontairement dans le **navigateur** et non dans le Play
-Store : celui-ci intercepte parfois les liens de test et affiche une erreur ou
-« programme fermé » alors que la page web fonctionne.
+La page ne s'ouvre pas dans le Play Store : celui-ci intercepte parfois les
+liens de test et affiche une erreur ou « programme fermé » alors que la page
+web fonctionne. Un bouton **« Ouvrir dans le navigateur »** reste visible en
+haut en secours. La connexion Google étant bloquée dans les WebView
+(erreur `disallowed_useragent`), toute redirection vers
+`accounts.google.com` est automatiquement ouverte dans le navigateur, où la
+connexion fonctionne.
 
 ## Si la page dit « fermé » ou « complet »
 
@@ -36,15 +40,15 @@ l'application décide qui entre dans sa bêta.
 
 ## Confidentialité
 
-- **Aucune permission demandée.**
+- **Une seule permission : `INTERNET`**, indispensable à la WebView intégrée.
 - Aucun compte, aucun suivi, aucune donnée envoyée.
-- Aucune donnée conservée.
+- Aucune donnée conservée, hors les cookies de session de la WebView (compte Google).
 
 ## Technique
 
 - Kotlin, Android 8.0+ (API 26), cible API 35.
 - Partage `text/plain` + sélection de texte (`PROCESS_TEXT`).
-- Aucune interface, aucun lanceur : une seule activité invisible.
+- Aucun lanceur : activité de partage invisible + WebView intégrée (cookies, JavaScript).
 
 ## Crédits
 
