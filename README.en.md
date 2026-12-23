@@ -2,7 +2,7 @@
 
 🌐 EN — English · [🇫🇷 FR — Français](README.md)
 
-Opens an app's Google Play beta page, in an embedded WebView.
+Opens an app's Google Play beta page, in a browser Custom Tab, with no permissions at all.
 
 ## What is it for?
 
@@ -14,17 +14,17 @@ BetaChecker builds it for you and opens it.
 
 The app is **fully invisible**: no launcher icon.
 From the Play Store, open an app's listing, tap **Share**, then
-**“Check beta”**. The beta page opens in an **embedded WebView**. It also works from
+**“Check beta”**. The beta page opens in a browser **Custom Tab**,
+with your usual Google session. It also works from
 selected text (**“Check beta”** in the selection menu).
 
 The page does not open in the Play Store: the
 Play Store sometimes intercepts testing links and shows an error or
 “program closed” while the web page works.
 
-An **“Open in browser”** button stays at the top as a fallback. Google
-sign-in is blocked inside WebViews (`disallowed_useragent` error), so any
-redirect to `accounts.google.com` is automatically opened in the browser,
-where sign-in works.
+The Custom Tab uses the browser's Google session, so sign-in works, and
+going back returns to the original app. No background activity: leaving
+stops the process.
 
 ## If the page says “closed” or “full”
 
@@ -40,15 +40,15 @@ who joins their beta.
 
 ## Privacy
 
-- **One permission only: `INTERNET`**, required by the embedded WebView.
-- No account, no tracking, no data sent anywhere.
-- No data stored.
+- **No permissions at all**, not even `INTERNET`: the browser displays the page.
+- No account, no tracking, no data sent or stored.
+- No service, no background activity.
 
 ## Technical
 
 - Kotlin, Android 8.0+ (API 26), target API 35.
 - `text/plain` sharing + text selection (`PROCESS_TEXT`).
-- No launcher: invisible share activity + embedded WebView (cookies, JavaScript).
+- No launcher, no service: an invisible share activity that opens a Custom Tab, then closes.
 
 ## Credits
 
