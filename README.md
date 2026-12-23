@@ -4,6 +4,8 @@
 
 Ouvre la page bêta Google Play d'une application, en Custom Tab du navigateur, sans aucune permission.
 
+Page vitrine : https://albatrozx.github.io/BetaChecker/
+
 ## À quoi ça sert ?
 
 Beaucoup d'applications ont un programme bêta sur Google Play, mais le lien
