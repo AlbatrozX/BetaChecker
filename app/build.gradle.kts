@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -6,7 +8,7 @@ plugins {
 // Signature stable : keystore privé hors dépôt (local) ou secrets Actions.
 // Même signature à chaque version = mise à jour par-dessus, sans désinstaller.
 val keystorePropsFile = rootProject.file("../betachecker-private/keystore.properties")
-val keystoreProps = java.util.Properties().apply {
+val keystoreProps = Properties().apply {
     if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
 }
 fun signingValue(env: String, prop: String): String? =
