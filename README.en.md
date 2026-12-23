@@ -2,7 +2,7 @@
 
 🌐 EN — English · [🇫🇷 FR — Français](README.md)
 
-Opens an app's Google Play beta page, directly in the browser.
+Opens an app's Google Play beta page, in an embedded WebView.
 
 ## What is it for?
 
@@ -12,14 +12,19 @@ BetaChecker builds it for you and opens it.
 
 ## Usage
 
-The main behavior is **invisible**. Exceptionally, this test version also has a launcher icon and a small screen confirming installation and version, with a test button.
+The app is **fully invisible**: no launcher icon.
 From the Play Store, open an app's listing, tap **Share**, then
-**“Check beta”**. The beta page opens in the browser. It also works from
+**“Check beta”**. The beta page opens in an **embedded WebView**. It also works from
 selected text (**“Check beta”** in the selection menu).
 
-The page deliberately opens in the **browser**, not in the Play Store: the
+The page does not open in the Play Store: the
 Play Store sometimes intercepts testing links and shows an error or
 “program closed” while the web page works.
+
+An **“Open in browser”** button stays at the top as a fallback. Google
+sign-in is blocked inside WebViews (`disallowed_useragent` error), so any
+redirect to `accounts.google.com` is automatically opened in the browser,
+where sign-in works.
 
 ## If the page says “closed” or “full”
 
@@ -35,7 +40,7 @@ who joins their beta.
 
 ## Privacy
 
-- **No permission requested.**
+- **One permission only: `INTERNET`**, required by the embedded WebView.
 - No account, no tracking, no data sent anywhere.
 - No data stored.
 
@@ -43,7 +48,7 @@ who joins their beta.
 
 - Kotlin, Android 8.0+ (API 26), target API 35.
 - `text/plain` sharing + text selection (`PROCESS_TEXT`).
-- No interface, no launcher: a single invisible activity.
+- No launcher: invisible share activity + embedded WebView (cookies, JavaScript).
 
 ## Credits
 
