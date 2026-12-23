@@ -4,6 +4,4 @@
     <string name="share_label">Vérifier la bêta</string>
     <string name="no_package_found">BetaChecker : aucun nom de package trouvé dans ce texte.</string>
     <string name="no_browser">BetaChecker : aucun navigateur trouvé pour ouvrir la page.</string>
-    <string name="open_in_browser">Ouvrir dans le navigateur</string>
-    <string name="google_login_browser">Connexion Google bloquée en WebView : ouverture dans le navigateur.</string>
 </resources>
