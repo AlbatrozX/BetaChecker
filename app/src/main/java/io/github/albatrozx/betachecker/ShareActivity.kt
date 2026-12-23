@@ -8,7 +8,7 @@ import android.widget.Toast
 /**
  * Point d'entrée « Partager / Ouvrir avec » : invisible, comme l'originale.
  * Reçoit le texte partagé (lien Play Store le plus souvent), en extrait le
- * package et ouvre directement la page bêta dans le navigateur.
+ * package et ouvre la page bêta dans la WebView intégrée.
  */
 class ShareActivity : Activity() {
 
@@ -25,7 +25,10 @@ class ShareActivity : Activity() {
 
         val packageName = PackageExtractor.extract(sharedText)
         if (packageName != null) {
-            BetaOpener.openBetaPage(this, packageName)
+            startActivity(
+                Intent(this, WebViewActivity::class.java)
+                    .putExtra(WebViewActivity.EXTRA_URL, PackageExtractor.betaUrl(packageName))
+            )
         } else {
             Toast.makeText(this, R.string.no_package_found, Toast.LENGTH_LONG).show()
         }
