@@ -4,6 +4,8 @@
 
 Opens an app's Google Play beta page, in a browser Custom Tab, with no permissions at all.
 
+Showcase page: https://albatrozx.github.io/BetaChecker/?lang=en
+
 ## What is it for?
 
 Many apps run a beta program on Google Play, but the opt-in link
