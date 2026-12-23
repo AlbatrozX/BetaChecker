@@ -4,4 +4,8 @@
     <string name="share_label">Vérifier la bêta</string>
     <string name="no_package_found">BetaChecker : aucun nom de package trouvé dans ce texte.</string>
     <string name="no_browser">BetaChecker : aucun navigateur trouvé pour ouvrir la page.</string>
+    <string name="main_installed">Installée — version %1$s</string>
+    <string name="main_howto">Usage normal, invisible : depuis le Play Store ou une autre application, Partager → « Vérifier la bêta ». La page bêta s\'ouvre dans le navigateur.</string>
+    <string name="main_test_button">Tester avec Firefox (exemple)</string>
+    <string name="main_settings_button">Réglages de l\'application</string>
 </resources>
