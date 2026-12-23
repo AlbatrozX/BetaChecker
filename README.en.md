@@ -12,7 +12,7 @@ BetaChecker builds it for you and opens it.
 
 ## Usage
 
-The app is **100% invisible**: no icon, no interface.
+The main behavior is **invisible**. Exceptionally, this test version also has a launcher icon and a small screen confirming installation and version, with a test button.
 From the Play Store, open an app's listing, tap **Share**, then
 **“Check beta”**. The beta page opens in the browser. It also works from
 selected text (**“Check beta”** in the selection menu).
