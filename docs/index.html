@@ -1,94 +1,32 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BetaChecker — Page bêta Google Play</title>
-<meta name="description" content="BetaChecker ouvre la page bêta Google Play d'une application, directement dans le navigateur. Aucune permission, aucun suivi.">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BetaChecker — AlbatrozX</title><meta name="description" content="Ouvre la page bêta Google Play d'une application, directement dans le navigateur, sans aucune permission. | Opens an app's Google Play beta page directly in the browser, with no permission at all.">
 <link rel="canonical" href="https://albatrozx.github.io/BetaChecker/">
-<meta property="og:title" content="BetaChecker">
-<meta property="og:description" content="Ouvre la page bêta Google Play d'une application, dans le navigateur.">
-<meta property="og:image" content="https://albatrozx.github.io/BetaChecker/preview-fr.png">
-<meta name="robots" content="index, follow">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BetaChecker","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","author":{"@type":"Person","name":"Lucas Soboul"},"license":"https://opensource.org/licenses/MIT"}
-</script>
-<style>
-  body{margin:0;background:#0b1220;color:#e6edf3;font-family:system-ui,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 20px 48px}
-  .lang-row{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
-  .lang-row button{background:#13203a;color:#9fb3c8;border:1px solid #24365c;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px}
-  .lang-row button.active{background:#2dd4bf;color:#06231f;border-color:#2dd4bf;font-weight:700}
-  .logo-wrap{text-align:center}
-  .logo-wrap img{width:150px;height:150px;border-radius:28px}
-  .profile-link{display:block;text-align:center;color:#2dd4bf;margin-top:8px;text-decoration:none}
-  h1{font-size:40px;margin:24px 0 8px;text-align:center}
-  .sub{color:#9fb3c8;text-align:center;font-size:18px}
-  section{margin-top:32px;line-height:1.6}
-  a{color:#2dd4bf}
-  code{background:#13203a;padding:2px 6px;border-radius:6px}
-  .badge{display:inline-block;background:#13203a;border:1px solid #24365c;border-radius:999px;padding:4px 12px;margin:4px 4px 0 0;color:#9fb3c8;font-size:14px}
-</style>
-</head>
-<body>
+<meta property="og:type" content="website"><meta property="og:title" content="BetaChecker"><meta property="og:description" content="Ouvre la page bêta Google Play d'une application, directement dans le navigateur, sans aucune permission. | Opens an app's Google Play beta page directly in the browser, with no permission at all."><meta property="og:url" content="https://albatrozx.github.io/BetaChecker/"><meta property="og:image" content="https://albatrozx.github.io/BetaChecker/preview-fr.png">
+<meta name="twitter:card" content="summary"><meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BetaChecker", "description": "Ouvre la page bêta Google Play d'une application, directement dans le navigateur, sans aucune permission. | Opens an app's Google Play beta page directly in the browser, with no permission at all.", "url": "https://albatrozx.github.io/BetaChecker/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android", "author": {"@type": "Person", "name": "AlbatrozX", "url": "https://github.com/AlbatrozX"}, "downloadUrl": "https://github.com/AlbatrozX/BetaChecker/releases", "sameAs": ["https://github.com/AlbatrozX/BetaChecker"], "license": "https://github.com/AlbatrozX/BetaChecker/blob/main/LICENSE"}</script>
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px 56px;line-height:1.65;background:#0d1117;color:#e6edf3}header{text-align:center;margin-bottom:28px}header img{width:128px;height:128px;border-radius:28px;object-fit:cover;border:2px solid #1f6feb}section{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:28px;margin:24px 0}h1,h2{margin:0 0 12px;line-height:1.25}a{color:#58a6ff}.btn{display:inline-block;background:#1f6feb;color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;margin:8px 8px 0 0;font-weight:600}.btn.alt{background:#21262d;color:#58a6ff;border:1px solid #30363d}.ia{color:#8b949e;font-size:.92em;margin-top:20px}hr{border:none;border-top:2px solid #30363d;margin:36px 0}
+.langbar{display:flex;justify-content:flex-end;width:fit-content;margin:0 0 20px auto;gap:6px;padding:6px;background:rgba(22,27,34,.92);backdrop-filter:blur(8px);border:1px solid #30363d;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.langbar button{font:inherit;font-size:.92em;font-weight:700;color:#8b949e;background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 14px;cursor:pointer;opacity:.75}
+.langbar button[aria-pressed="true"]{background:#1f6feb;border-color:#388bfd;color:#fff;opacity:1;box-shadow:0 2px 8px rgba(31,111,235,.45)}
+header a{display:inline-block;border-radius:28px}
+@media(max-width:560px){body{padding:20px 14px 40px}.langbar{margin-bottom:14px}section{padding:20px}header img{width:104px;height:104px}.btn{display:block;text-align:center;margin:10px 0 0}}
+.profilelink{margin:10px 0 0;font-weight:600}.profilelink a{text-decoration:none}.profilelink a:hover{text-decoration:underline}
+.projectimg{display:block;width:100%;max-width:760px;height:auto;border-radius:14px;border:1px solid #30363d;margin:18px auto 4px}
+</style><noscript><style>[hidden]{display:block!important}.langbar{display:none}</style></noscript></head>
+<body><nav class="langbar" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">🇫🇷 FR</button><button type="button" data-lang="en" aria-pressed="false">🌐 EN</button></nav>
+<header><a href="https://github.com/AlbatrozX" aria-label="Profil GitHub AlbatrozX"><img src="logo.jpg" alt="AlbatrozX"></a><p class="profilelink"><a href="https://github.com/AlbatrozX"><span data-i18n="fr">Page profil GitHub</span><span data-i18n="en" hidden>GitHub profile page</span></a></p></header>
 <main>
-  <div class="lang-row">
-    <button id="btn-fr" type="button">🇫🇷 FR</button>
-    <button id="btn-en" type="button">🌐 EN</button>
-  </div>
-  <div class="logo-wrap">
-    <a href="https://github.com/AlbatrozX"><img src="logo.jpg" alt="Logo AlbatrozX"></a>
-    <a class="profile-link" href="https://github.com/AlbatrozX">
-      <span data-lang="fr">Page profil GitHub</span><span data-lang="en" hidden>GitHub profile page</span>
-    </a>
-  </div>
-
-  <div data-lang="fr">
-    <h1>BetaChecker</h1>
-    <p class="sub">Ouvre la page bêta Google Play d'une application, directement dans le navigateur.</p>
-    <p style="text-align:center"><span class="badge">Licence MIT</span><span class="badge">Aucune permission</span><span class="badge">Android 8.0+</span></p>
-    <section>
-      <h2>Utilisation</h2>
-      <p>Application 100 % invisible, sans icône ni interface. Depuis le Play Store : <strong>Partager → « Vérifier la bêta »</strong>.</p>
-      <p>La page s'ouvre dans le navigateur, pas dans le Play Store, qui intercepte parfois les liens de test et affiche « fermé » à tort.</p>
-      <h2>Si la page dit « fermé » ou « complet »</h2>
-      <p>Le programme peut exister mais être plein, réservé à certains comptes ou pays, ou pas encore ouvert. Seul le développeur de l'application décide qui entre dans sa bêta.</p>
-      <p><a href="https://github.com/AlbatrozX/BetaChecker">Code source et téléchargement sur GitHub</a></p>
-      <p>Préparé avec l'aide d'une IA et testé par moi-même.<br>© 2026 Lucas Soboul (AlbatrozX) — MIT</p>
-    </section>
-  </div>
-
-  <div data-lang="en" hidden>
-    <h1>BetaChecker</h1>
-    <p class="sub">Opens an app's Google Play beta page, directly in the browser.</p>
-    <p style="text-align:center"><span class="badge">MIT licence</span><span class="badge">No permission</span><span class="badge">Android 8.0+</span></p>
-    <section>
-      <h2>Usage</h2>
-      <p>100% invisible app, no icon, no interface. From the Play Store: <strong>Share → “Check beta”</strong>.</p>
-      <p>The page opens in the browser, not in the Play Store, which sometimes intercepts testing links and wrongly shows “closed”.</p>
-      <h2>If the page says “closed” or “full”</h2>
-      <p>The program may exist but be full, limited to some accounts or countries, or not open yet. Only the app's developer decides who joins their beta.</p>
-      <p><a href="https://github.com/AlbatrozX/BetaChecker">Source code and download on GitHub</a></p>
-      <p>Prepared with AI assistance and tested by me.<br>© 2026 Lucas Soboul (AlbatrozX) — MIT</p>
-    </section>
-  </div>
-</main>
-<script>
-  function setLang(lang){
-    document.querySelectorAll('[data-lang]').forEach(function(el){
-      el.hidden = el.getAttribute('data-lang') !== lang;
-    });
-    document.getElementById('btn-fr').classList.toggle('active', lang==='fr');
-    document.getElementById('btn-en').classList.toggle('active', lang==='en');
-    document.documentElement.lang = lang;
-    try{ localStorage.setItem('betachecker-lang', lang); }catch(e){}
-  }
-  document.getElementById('btn-fr').addEventListener('click', function(){ setLang('fr'); });
-  document.getElementById('btn-en').addEventListener('click', function(){ setLang('en'); });
-  var params = new URLSearchParams(location.search);
-  var saved = null;
-  try{ saved = localStorage.getItem('betachecker-lang'); }catch(e){}
-  setLang(params.get('lang')==='en' || saved==='en' ? 'en' : 'fr');
+<section lang="fr"><p><strong>🇫🇷 FR — Français</strong></p><h1>BetaChecker</h1><p>Ouvre la page bêta Google Play d'une application, directement dans le navigateur.</p><ul><li>Application 100 % invisible, sans icône ni interface</li><li>Depuis le Play Store : Partager → « Vérifier la bêta »</li><li>La page s'ouvre dans le navigateur, pas dans le Play Store qui affiche parfois « fermé » à tort</li><li>Aucune permission, aucun arrière-plan, Android 8.0+</li></ul><img class="projectimg" src="preview-fr.png" alt="Aperçu du projet BetaChecker" loading="lazy"><p><a class="btn" href="https://github.com/AlbatrozX/BetaChecker/releases">Télécharger BetaChecker</a><a class="btn alt" href="https://github.com/AlbatrozX/BetaChecker">Code et documentation</a></p><p><a href="https://github.com/AlbatrozX/BetaChecker/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="Licence MIT"></a> © 2026 Lucas Soboul (AlbatrozX)</p><p class="ia">Préparé avec l'aide d'une IA et testé par moi-même.</p></section>
+<section lang="en" hidden><p><strong>🌐 EN — English</strong></p><h2>BetaChecker</h2><p>Opens an app's Google Play beta page directly in the browser.</p><ul><li>100% invisible app, no icon, no interface</li><li>From the Play Store: Share → “Check beta”</li><li>The page opens in the browser, not in the Play Store which sometimes wrongly shows “closed”</li><li>No permission, no background activity, Android 8.0+</li></ul><img class="projectimg" src="preview-en.png" alt="BetaChecker project preview" loading="lazy"><p><a class="btn" href="https://github.com/AlbatrozX/BetaChecker/releases">Download BetaChecker</a><a class="btn alt" href="https://github.com/AlbatrozX/BetaChecker">Source code and documentation</a></p><p><a href="https://github.com/AlbatrozX/BetaChecker/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a> © 2026 Lucas Soboul (AlbatrozX)</p><p class="ia">Prepared with AI assistance and tested by me.</p></section>
+</main><script>
+(function(){var secs={fr:document.querySelector('section[lang="fr"]'),en:document.querySelector('section[lang="en"]')};
+var btns=document.querySelectorAll('.langbar button');
+function set(l){if(!secs[l])l='fr';secs.fr.hidden=l!=='fr';secs.en.hidden=l!=='en';document.documentElement.lang=l;
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+try{localStorage.setItem('lang',l)}catch(e){}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang)})});
+var q=new URLSearchParams(location.search).get('lang');var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+set(q||saved||'fr');})();
 </script>
-</body>
-</html>
+<script>function syncProfile(l){document.querySelectorAll('[data-i18n]').forEach(function(e){e.hidden=e.getAttribute('data-i18n')!==l})}document.querySelectorAll('.langbar button').forEach(function(b){b.addEventListener('click',function(){syncProfile(b.getAttribute('data-lang'))})});syncProfile(document.documentElement.lang==='en'?'en':'fr');</script></body></html>
