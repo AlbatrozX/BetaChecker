@@ -12,7 +12,7 @@ invisible. BetaChecker le construit pour vous et l'ouvre.
 
 ## Utilisation
 
-L'application est **100 % invisible** : pas d'icône, pas d'interface.
+Le comportement principal est **invisible**. Exceptionnellement, cette version de test a aussi une icône et un mini-écran qui confirme l'installation et la version, avec un bouton d'essai.
 Depuis le Play Store, ouvrez la fiche d'une application, touchez
 **Partager**, puis **« Vérifier la bêta »**. La page bêta s'ouvre dans le
 navigateur. Elle fonctionne aussi depuis un texte sélectionné
