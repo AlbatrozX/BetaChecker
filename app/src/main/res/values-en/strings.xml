@@ -4,8 +4,6 @@
     <string name="share_label">Check beta</string>
     <string name="no_package_found">BetaChecker: no package name found in this text.</string>
     <string name="no_browser">BetaChecker: no browser found to open the page.</string>
-    <string name="main_installed">Installed — version %1$s</string>
-    <string name="main_howto">Normal invisible use: from the Play Store or another app, Share → “Check beta”. The beta page opens in the browser.</string>
-    <string name="main_test_button">Test with Firefox (example)</string>
-    <string name="main_settings_button">App settings</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="google_login_browser">Google sign-in is blocked in WebView: opening in the browser.</string>
 </resources>
