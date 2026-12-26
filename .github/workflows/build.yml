@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: betachecker-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,6 +22,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
       # Le runner ubuntu-latest fournit déjà le SDK Android.
       - name: Tests unitaires
         run: bash gradlew testDebugUnitTest --no-daemon
@@ -37,9 +42,13 @@ jobs:
         run: |
           bash gradlew assembleRelease --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/BetaChecker-2.1.0.apk
-          sha256sum dist/BetaChecker-2.1.0.apk
+          VERSION=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)
+          test -n "$VERSION"
+          cp app/build/outputs/apk/release/app-release.apk "dist/BetaChecker-$VERSION.apk"
+          sha256sum "dist/BetaChecker-$VERSION.apk" | tee dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: BetaChecker-apk
-          path: dist/BetaChecker-2.1.0.apk
+          path: |
+            dist/BetaChecker-*.apk
+            dist/SHA256SUMS.txt
