@@ -10,4 +10,4 @@ Issues et discussions bienvenues. Préparé avec l'aide d'une IA et testé par m
 
 # Contributing
 
-Issues and discussions welcome. Prepared with AI assistance and tested by me. MIT licence — © 2026 Lucas Soboul (AlbatrozX).
+Issues and discussions welcome. Prepared with the help of an AI and tested by myself. MIT licence — © 2026 Lucas Soboul (AlbatrozX).
