@@ -16,7 +16,7 @@
 
 **[⬇ Télécharger BetaChecker (APK)](https://github.com/AlbatrozX/BetaChecker/releases/latest)** · [Page vitrine](https://albatrozx.github.io/BetaChecker/) · [Sécurité](SECURITY.md) · [Changelog](CHANGELOG.md) · [Contribuer](CONTRIBUTING.md)
 
-🇫🇷 FR — Français · [🌐 EN — English](README.en.md)
+🇫🇷 FR — Français · [🌐 EN — English](#english)
 
 Ouvre la page bêta Google Play d'une application, en Custom Tab du navigateur, sans aucune permission.
 
@@ -156,7 +156,7 @@ who joins their beta.
 Inspired by the former *App Public Beta Checker* by Said Tahsin Dane
 (last updated in 2018), rewritten from scratch.
 
-Prepared with AI assistance and tested by me.
+Prepared with the help of an AI and tested by myself.
 
 ## Licence
 
