@@ -40,11 +40,17 @@ jobs:
           BETACHECKER_KEY_ALIAS: ${{ secrets.BETACHECKER_KEY_ALIAS }}
           BETACHECKER_KEY_PASSWORD: ${{ secrets.BETACHECKER_KEY_PASSWORD }}
         run: |
-          bash gradlew assembleRelease --no-daemon
-          mkdir -p dist
           VERSION=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)
           test -n "$VERSION"
-          cp app/build/outputs/apk/release/app-release.apk "dist/BetaChecker-$VERSION.apk"
+          mkdir -p dist
+          if [ -n "${BETACHECKER_KEYSTORE:-}" ]; then
+            bash gradlew assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk "dist/BetaChecker-$VERSION.apk"
+          else
+            echo "Signature stable indisponible dans ce contexte : compilation debug de contrôle uniquement."
+            bash gradlew assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk "dist/BetaChecker-$VERSION.apk"
+          fi
           sha256sum "dist/BetaChecker-$VERSION.apk" | tee dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
