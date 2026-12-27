@@ -39,7 +39,7 @@ jobs:
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/BetaChecker-2.2.1.apk
           sha256sum dist/BetaChecker-2.2.1.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: BetaChecker-apk
           path: dist/BetaChecker-2.2.1.apk
