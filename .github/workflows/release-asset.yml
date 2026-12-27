@@ -5,13 +5,9 @@ on:
       tag:
         description: "Release tag"
         required: true
-        default: "v2.2.0"
+        default: "v2.2.1"
 permissions:
   contents: write
-
-concurrency:
-  group: betachecker-release-asset
-  cancel-in-progress: false
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -20,4 +16,4 @@ jobs:
       - name: Upload APK to release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ inputs.tag }}" dist/BetaChecker-2.2.0.apk SHA256SUMS.txt --clobber
+        run: gh release upload "${{ inputs.tag }}" dist/BetaChecker-2.2.1.apk --clobber
