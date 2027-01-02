@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BetaChecker</string>
+    <string name="share_label">Vérifier la bêta</string>
+    <string name="no_package_found">BetaChecker : aucun nom de package trouvé dans ce texte.</string>
+    <string name="no_browser">BetaChecker : aucun navigateur trouvé pour ouvrir la page.</string>
+</resources>

@@ -1,0 +1,1 @@
+6054915f0712a3f8767eb91594fadf57cc1fd0991dd73b92ceee8e48b8a993ec  dist/BetaChecker-2.2.1.apk
