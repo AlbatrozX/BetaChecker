@@ -1,5 +1,11 @@
 # Français
 
+## 2027 — Bonne année / Happy New Year
+
+- 🇫🇷 Correctifs mineurs et base propre pour repartir en 2027.
+- 🌐 Minor fixes and a clean base to start 2027.
+
+
 # Changelog
 
 ## 2.2.1 (27 décembre 2026)
