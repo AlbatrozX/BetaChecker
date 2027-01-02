@@ -22,8 +22,8 @@ android {
         applicationId = "com.albatrozx.betachecker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 20201
-        versionName = "2.2.1"
+        versionCode = 30000
+        versionName = "3"
     }
 
     signingConfigs {

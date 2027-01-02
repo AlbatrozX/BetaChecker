@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -36,11 +36,34 @@ jobs:
           BETACHECKER_KEY_PASSWORD: ${{ secrets.BETACHECKER_KEY_PASSWORD }}
         run: |
           bash gradlew assembleRelease --no-daemon
+          V=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -1)
+          echo "VERSION=$V" >> "$GITHUB_ENV"
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/BetaChecker-2.2.1.apk
-          sha256sum dist/BetaChecker-2.2.1.apk
+          cp app/build/outputs/apk/release/app-release.apk "dist/BetaChecker-$V.apk"
+          sha256sum "dist/BetaChecker-$V.apk" | tee dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: BetaChecker-apk
-          path: dist/BetaChecker-2.2.1.apk
+          path: dist/BetaChecker-*.apk
           retention-days: 1
+
+      - name: Publier la release (lancement manuel seulement)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<EOF
+          # Français
+
+          Bonne année 2027. Correctifs mineurs.
+
+          # English
+
+          Happy New Year 2027. Minor fixes.
+          EOF
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release upload "v$VERSION" "dist/BetaChecker-$VERSION.apk" dist/SHA256SUMS.txt --clobber
+            gh release edit "v$VERSION" --title "BetaChecker $VERSION" --notes-file notes.md
+          else
+            gh release create "v$VERSION" "dist/BetaChecker-$VERSION.apk" dist/SHA256SUMS.txt --title "BetaChecker $VERSION" --notes-file notes.md
+          fi
